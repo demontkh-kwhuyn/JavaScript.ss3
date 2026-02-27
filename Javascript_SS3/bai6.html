@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let totalFeedbacks = 0;
+        let seriousComplaintsCount = 0;
+        let mediumComplaintsCount = 0;
+        let lightComplaintsCount = 0;
+        let suggestionsCount = 0;
+        let positiveFeedbacksCount = 0;
+
+        let isContinuing = true;
+
+        while (isContinuing) {
+        let choice = prompt("Is there a new complaint/feedback from a reader? (yes/no)");
+
+        if (choice == null || choice.toLowerCase() == "no") {
+            isContinuing = false;
+
+            alert(
+            "========== END OF SHIFT REPORT ==========\n" +
+                "Total feedbacks/complaints processed: " +
+                totalFeedbacks +
+                "\n" +
+                "-------------------------------------\n" +
+                "Serious complaints (Level 3): " +
+                seriousComplaintsCount +
+                "\n" +
+                "Medium complaints (Level 2): " +
+                mediumComplaintsCount +
+                "\n" +
+                "Light complaints (Level 1): " +
+                lightComplaintsCount +
+                "\n" +
+                "Improvement suggestions: " +
+                suggestionsCount +
+                "\n" +
+                "Positive feedbacks: " +
+                positiveFeedbacksCount +
+                "\n" +
+                "=====================================",
+            );
+        } else if (choice.toLowerCase() == "yes") {
+            let readerName = prompt("Enter reader's name (cannot be empty):");
+
+            if (readerName == null || readerName.trim() == "") {
+            alert("Reader name cannot be empty! Please re-enter.");
+            continue;
+            }
+
+            let cardId = prompt("Enter reader's card ID (can be empty):");
+
+            let feedbackType = parseInt(
+            prompt(
+                "Enter feedback type:\n" +
+                "1 - Complaint / Issue\n" +
+                "2 - Improvement Suggestion\n" +
+                "3 - Positive Feedback / Praise",
+            ),
+            );
+
+            let severityLevel = 0;
+            if (feedbackType == 1) {
+            severityLevel = parseInt(
+                prompt(
+                "Enter severity level:\n" +
+                    "1 - Light (can be handled quickly)\n" +
+                    "2 - Medium\n" +
+                    "3 - Serious (report to management)",
+                ),
+            );
+            }
+
+            let content = prompt("Enter brief content:");
+
+            totalFeedbacks = totalFeedbacks + 1;
+
+            let processingResult = "";
+
+            if (feedbackType == 1 && severityLevel == 3) {
+            processingResult = "→ Escalate to management - Serious Complaint";
+            seriousComplaintsCount = seriousComplaintsCount + 1;
+            } else if (feedbackType == 1 && severityLevel == 2) {
+            processingResult = "→ Recorded, will process within today - Medium Complaint";
+            mediumComplaintsCount = mediumComplaintsCount + 1;
+            } else if (feedbackType == 1 && severityLevel == 1) {
+            processingResult = "→ Handled at counter - Light Complaint";
+            lightComplaintsCount = lightComplaintsCount + 1;
+            } else if (feedbackType == 2) {
+            processingResult = "→ Thank you! Suggestion recorded";
+            suggestionsCount = suggestionsCount + 1;
+            } else if (feedbackType == 3) {
+            processingResult = "→ Thank you for your positive feedback!";
+            positiveFeedbacksCount = positiveFeedbacksCount + 1;
+            } else {
+            processingResult = "→ Invalid feedback type";
+            totalFeedbacks = totalFeedbacks - 1;
+            }
+
+            let typeName = "";
+            if (feedbackType == 1) {
+            typeName = "Complaint / Issue";
+            } else if (feedbackType == 2) {
+            typeName = "Improvement Suggestion";
+            } else if (feedbackType == 3) {
+            typeName = "Positive Feedback / Praise";
+            } else {
+            typeName = "Invalid";
+            }
+
+            let severityName = "";
+            if (severityLevel == 1) {
+            severityName = "Light";
+            } else if (severityLevel == 2) {
+            severityName = "Medium";
+            } else if (severityLevel == 3) {
+            severityName = "Serious";
+            } else {
+            severityName = "N/A";
+            }
+
+            alert(
+            "===== PROCESSING RESULT =====\n" +
+                "Reader Name: " +
+                readerName +
+                "\n" +
+                "Card ID: " +
+                (cardId == "" ? "N/A" : cardId) +
+                "\n" +
+                "Feedback Type: " +
+                typeName +
+                "\n" +
+                "Severity: " +
+                severityName +
+                "\n" +
+                "Content: " +
+                content +
+                "\n" +
+                "------------------------\n" +
+                "Result: " +
+                processingResult,
+            );
+
+            console.log(processingResult);
+        } else {
+            alert("Please enter 'yes' or 'no'!");
+        }
+        }
+
+    </script>
+</body>
+</html>

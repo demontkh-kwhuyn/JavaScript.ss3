@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let totalReturns = prompt("Hôm nay có bao nhiêu lượt trả sách");
+        let borrowDays;
+        let lateCount = 0;
+
+        for (let i = 1; i <= totalReturns; i++) {
+            let bookTitle = prompt("Nhập vào tên sách");
+            let borrowerName = prompt("Nhập vào tên người mượn");
+
+        do {
+            borrowDays = +prompt("Nhập vào số ngày mượn");
+        } while (borrowDays < 1);
+
+        if (borrowDays <= 14) {
+            console.log(`
+                Borrower Name: ${borrowerName} 
+                Book Title: ${bookTitle}
+                `);
+            console.log("Returned on time");
+        } else if (borrowDays >= 15 && borrowDays <= 21) {
+            console.log(`
+                Borrower Name: ${borrowerName} 
+                Book Title: ${bookTitle}
+                `);
+            console.log("Slightly late - Reminder penalty");
+            lateCount++;
+        } else {
+            console.log(`
+                Borrower Name: ${borrowerName}
+                Book Title: ${bookTitle}
+                `);
+            console.log("Seriously overdue - Fine report required");
+            lateCount++;
+        }
+        }
+
+        console.log("Total book returns: ", totalReturns);
+        console.log("Total late returns: ", lateCount);
+            </script>
+        </body>
+        </html>

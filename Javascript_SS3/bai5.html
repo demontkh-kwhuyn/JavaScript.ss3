@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let totalRequests = 0;
+        let successCount = 0;
+        let rejectedCount = 0;
+        let pendingCount = 0;
+
+        let isContinuing = true;
+
+        while (isContinuing) {
+        let choice = prompt("Is there a new reservation request? (yes/no)");
+
+        if (choice == null || choice.toLowerCase() == "no") {
+            isContinuing = false;
+
+            alert(
+            "========== WORK SHIFT REPORT ==========\n" +
+                "Total requests processed: " +
+                totalRequests +
+                " requests\n" +
+                "-------------------------------------------\n" +
+                "Successful reservations: " +
+                successCount +
+                " requests\n" +
+                "Rejected requests: " +
+                rejectedCount +
+                " requests\n" +
+                "Pending requests: " +
+                pendingCount +
+                " requests\n" +
+                "===========================================",
+            );
+        } else if (choice.toLowerCase() == "yes") {
+            let readerName = prompt("Enter reader's name:");
+            let bookCode = prompt("Enter book code to reserve:");
+            let bookTitle = prompt("Enter book title:");
+            let waitingDays = parseInt(prompt("Enter expected waiting days (≥1):"));
+            let priorityLevel = parseInt(
+            prompt(
+                "Enter priority level:\n1 - Regular Student\n2 - Faculty/Researcher\n3 - Library Staff/Special",
+            ),
+            );
+
+            totalRequests++;
+
+            let result = "";
+
+            if (waitingDays > 45) {
+            result = "Rejected: Waiting time too long (>45 days)";
+            rejectedCount++;
+            } else if (priorityLevel == 3) {
+            result = "Reservation Successful - Highest Special Priority";
+            successCount++;
+            } else if (priorityLevel == 2 && waitingDays <= 30) {
+            result = "Reservation Successful - Faculty/Research Priority";
+            successCount++;
+            } else if (priorityLevel == 1 && waitingDays <= 21) {
+            result = "Reservation Successful";
+            successCount++;
+            } else {
+            result = "Temporary Reservation - Pending further review";
+            pendingCount++;
+            }
+
+            let priorityName = "";
+            if (priorityLevel == 1) {
+            priorityName = "Regular Student";
+            } else if (priorityLevel == 2) {
+            priorityName = "Faculty/Researcher";
+            } else if (priorityLevel == 3) {
+            priorityName = "Library Staff/Special";
+            } else {
+            priorityName = "Invalid";
+            }
+
+            alert(
+            "===== REQUEST PROCESSING RESULT =====\n" +
+                "Reader Name: " +
+                readerName +
+                "\n" +
+                "Book Code: " +
+                bookCode +
+                "\n" +
+                "Book Title: " +
+                bookTitle +
+                "\n" +
+                "Expected waiting days: " +
+                waitingDays +
+                " days\n" +
+                "Priority level: " +
+                priorityName +
+                "\n" +
+                "------------------------\n" +
+                "Result: " +
+                result,
+            );
+
+            console.log(result);
+        } else {
+            alert("Please enter 'yes' or 'no'!");
+        }
+        }
+
+    </script>
+</body>
+</html>

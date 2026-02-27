@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let totalBooks = 0;
+        let missingBooks = 0;
+        let outOfStockBooks = 0;
+        let overstockedBooks = 0;
+        let normalStockBooks = 0;
+
+        let isContinuing = true;
+
+    while (isContinuing) {
+      let choice = prompt("Continue inventory for the next book? (yes/no)");
+
+      if (choice == null || choice.toLowerCase() == "no") {
+        isContinuing = false;
+
+        alert(
+          "========== BOOK INVENTORY REPORT ==========\n" +
+            "Total books inventoried: " +
+            totalBooks +
+            " units\n" +
+            "-------------------------------------------\n" +
+            "Missing books: " +
+            missingBooks +
+            " units\n" +
+            "Out of stock books: " +
+            outOfStockBooks +
+            " units\n" +
+            "Overstocked books (≥10): " +
+            overstockedBooks +
+            " units\n" +
+            "Normal stock books (1-9): " +
+            normalStockBooks +
+            " units\n" +
+            "===========================================",
+        );
+      } else if (choice.toLowerCase() == "yes") {
+        let bookCode = prompt("Enter book code (cannot be empty):");
+
+        if (bookCode == null || bookCode.trim() == "") {
+          alert("Book code cannot be empty! Please re-enter.");
+          continue;
+        }
+
+        let bookTitle = prompt("Enter book title:");
+        let actualQuantity = parseInt(
+          prompt("Enter actual quantity in stock (≥0):"),
+        );
+
+        let status = parseInt(
+          prompt(
+            "Enter book status:\n1 - Normal (available for loan)\n2 - Missing (not in stock)",
+          ),
+        );
+
+        totalBooks++;
+
+        let result = "";
+
+        if (status == 2) {
+          result = "Missing book";
+          missingBooks++;
+        } else if (status == 1 && actualQuantity == 0) {
+          result = "Out of stock (still in system)";
+          outOfStockBooks++;
+        } else if (status == 1 && actualQuantity >= 10) {
+          result = "Overstocked";
+          overstockedBooks++;
+        } else if (status == 1 && actualQuantity >= 1 && actualQuantity <= 9) {
+          result = "Normal stock";
+          normalStockBooks++;
+        } else {
+          result = "Invalid status";
+          totalBooks--;
+        }
+
+        alert(
+          "===== INVENTORY RESULT =====\n" +
+            "Book code: " +
+            bookCode +
+            "\n" +
+            "Book title: " +
+            bookTitle +
+            "\n" +
+            "Actual quantity: " +
+            actualQuantity +
+            " units\n" +
+            "Status: " +
+            (status == 1
+              ? "Normal"
+              : status == 2
+                ? "Missing"
+                : "Invalid") +
+            "\n" +
+            "------------------------\n" +
+            "Classification: " +
+            result,
+        );
+      } else {
+        alert("Please enter 'yes' or 'no'!");
+      }
+    }
+
+        </script>
+    </body>
+    </html>

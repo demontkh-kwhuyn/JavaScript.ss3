@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý trả sách quá hạn trong thư viện</title>
+</head>
+<body>
+    <h1>Quản lý trả sách quá hạn trong thư viện</h1>
+    <script>
+    let isContinuing = true;
+
+while (isContinuing) {
+  let choice = prompt("Is there a new extension request? (yes/no)");
+
+  if (choice == null || choice.toLowerCase() === "no") {
+    alert("Program terminated!");
+    isContinuing = false;
+  } else if (choice.toLowerCase() === "yes") {
+    let readerName = prompt("Enter reader's name:");
+    let bookTitle = prompt("Enter book title:");
+    
+    let currentBorrowedDays = parseInt(prompt("Enter current borrowed days (≥1):"));
+    let extensionDays = parseInt(prompt("Enter extension days requested (≥1):"));
+
+    let totalDays = currentBorrowedDays + extensionDays;
+
+    let result = "";
+
+    if (totalDays > 60) {
+      result = "Extension Denied: Total time exceeds 60-day limit.";
+    } else if (currentBorrowedDays > 45) {
+      result = "Extension Denied: Already borrowed for too long (>45 days).";
+    } else {
+      result = "Extension Successful!";
+    }
+
+    alert(result);
+    alert("Please enter 'yes' or 'no'!");
+  }
+}
+    </script>
+</body>
+</html>
